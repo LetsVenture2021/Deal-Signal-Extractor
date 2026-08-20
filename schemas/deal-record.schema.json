@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dealsignal.local/schemas/deal-record.schema.json",
+  "title": "DealRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "deal_id",
+    "property",
+    "financials",
+    "counterparty",
+    "deal_mechanics",
+    "provenance"
+  ],
+  "properties": {
+    "deal_id": {
+      "type": "string",
+      "description": "Deterministic id generated from thread id + timestamp + normalized address"
+    },
+    "property": {
+      "$ref": "#/$defs/Property"
+    },
+    "financials": {
+      "$ref": "#/$defs/Financials"
+    },
+    "counterparty": {
+      "$ref": "#/$defs/Counterparty"
+    },
+    "deal_mechanics": {
+      "$ref": "#/$defs/DealMechanics"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    }
+  },
+  "$defs": {
+    "Field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confidence", "source_quote"],
+      "properties": {
+        "value": {
+          "description": "Explicit null when extraction is unavailable",
+          "type": ["string", "number", "integer", "boolean", "array", "object", "null"]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source_quote": {
+          "type": "string",
+          "description": "Verbatim support span from source message/screenshot text"
+        }
+      }
+    },
+    "Property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["address", "type", "units", "condition_notes"],
+      "properties": {
+        "address": { "$ref": "#/$defs/Field" },
+        "type": { "$ref": "#/$defs/Field" },
+        "units": { "$ref": "#/$defs/Field" },
+        "condition_notes": { "$ref": "#/$defs/Field" }
+      }
+    },
+    "Financials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "purchase_price",
+        "arv",
+        "rehab_budget",
+        "requested_loan_amount",
+        "ltv",
+        "ltc",
+        "arltv",
+        "rate",
+        "points"
+      ],
+      "properties": {
+        "purchase_price": { "$ref": "#/$defs/Field" },
+        "arv": { "$ref": "#/$defs/Field" },
+        "rehab_budget": { "$ref": "#/$defs/Field" },
+        "requested_loan_amount": { "$ref": "#/$defs/Field" },
+        "ltv": { "$ref": "#/$defs/Field" },
+        "ltc": { "$ref": "#/$defs/Field" },
+        "arltv": { "$ref": "#/$defs/Field" },
+        "rate": { "$ref": "#/$defs/Field" },
+        "points": { "$ref": "#/$defs/Field" }
+      }
+    },
+    "Counterparty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sender_identity", "role", "entity_name"],
+      "properties": {
+        "sender_identity": { "$ref": "#/$defs/Field" },
+        "role": {
+          "allOf": [{ "$ref": "#/$defs/Field" }],
+          "description": "Allowed values: borrower, wholesaler, broker, lender"
+        },
+        "entity_name": { "$ref": "#/$defs/Field" }
+      }
+    },
+    "DealMechanics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeline", "close_date", "exit_strategy", "assignment_fee"],
+      "properties": {
+        "timeline": { "$ref": "#/$defs/Field" },
+        "close_date": { "$ref": "#/$defs/Field" },
+        "exit_strategy": { "$ref": "#/$defs/Field" },
+        "assignment_fee": { "$ref": "#/$defs/Field" }
+      }
+    },
+    "Provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_thread_id",
+        "message_timestamps",
+        "input_mode",
+        "extractor_model",
+        "extraction_timestamp"
+      ],
+      "properties": {
+        "source_thread_id": { "$ref": "#/$defs/Field" },
+        "message_timestamps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Field" }
+        },
+        "input_mode": {
+          "type": "string",
+          "enum": ["thread_text", "screenshot_image"]
+        },
+        "extractor_model": {
+          "type": "string"
+        },
+        "extraction_timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "constraints": {
+    "max_ltv": 0.7,
+    "max_ltc": 0.85,
+    "max_arltv": 0.75,
+    "allowed_states": ["TX"],
+    "allowed_metros": ["Houston"],
+    "allowed_property_types": ["SFR", "2-4 Unit", "Multifamily"],
+    "min_spread_amount": 25000,
+    "require_verified_sponsor": true
+  },
+  "weights": {
+    "ltv": 20,
+    "ltc": 20,
+    "arltv": 15,
+    "geography": 15,
+    "property_type": 10,
+    "spread": 10,
+    "sponsor": 10
+  },
+  "pass_threshold": 70
+}

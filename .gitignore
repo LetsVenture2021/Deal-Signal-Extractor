@@ -1,0 +1,45 @@
+# Secrets & credentials — never committed under any circumstances
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+anthropic_api_key*
+
+# n8n local state
+.n8n/
+n8n-data/
+*.sqlite
+*.sqlite3
+*.db
+
+# Real message data & PII — test against fixtures/synthetic/ only
+data/
+threads/
+screenshots/
+exports/
+*.csv
+!fixtures/synthetic/*.csv
+
+# Corpus store dumps
+*.sql
+*.dump
+
+# Node / MCP server
+node_modules/
+dist/
+*.log
+npm-debug.log*
+
+# Python (if extraction utilities use it)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS & editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
